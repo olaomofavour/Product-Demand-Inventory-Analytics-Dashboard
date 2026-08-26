@@ -7,8 +7,8 @@
 ## 📌 Dashboard Overview
 
 <p align="center">
-  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Dasboard%20Display.png">
-    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Dasboard%20Display.png" alt="Product Demand & Inventory Analytics Table" width="100%">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/32624755e87572732fb9a09582fee0384c1e40ae/Dashboard_Display.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/32624755e87572732fb9a09582fee0384c1e40ae/Dashboard_Display.png" alt="Product Demand & Inventory Analytics Table" width="100%">
   </a>
 </p>
 
