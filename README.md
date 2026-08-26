@@ -7,8 +7,8 @@
 ## 📌 Dashboard Overview
 
 <p align="center">
-  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Image/Table%20Data.png">
-    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Image/Dashbaord%201.png" alt="Product Demand & Inventory Analytics Table" width="100%">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Dasboard%20Display.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Dasboard%20Display.png" alt="Product Demand & Inventory Analytics Table" width="100%">
   </a>
 </p>
 
@@ -40,8 +40,8 @@ The absence of centralized, diagnostic analytics prevents operations and procure
 ## 🗂️ Data Overview
 
 <p align="center">
-  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Image/Home%20screen%20Dashboard.gif">
-    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/main/Image/Dashbaord%201.png" alt="Product Demand & Inventory Analytics Dashboard" width="100%">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Table%20Data.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Table%20Data.png" alt="Product Demand & Inventory Analytics Table" width="100%">
   </a>
 </p>
 
@@ -57,6 +57,11 @@ The absence of centralized, diagnostic analytics prevents operations and procure
 ---
 
 ## 📊 Dashboard Architecture & Key Performance Indicators
+<p align="center">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/KPI.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/KPI.png" alt="Product Demand & Inventory Analytics KPI" width="100%">
+  </a>
+</p>
 
 ### Core KPI Metrics
 * **Total Order:** Measures the aggregate volume of units demanded or transactions placed across the supply network. Includes historical benchmark tracking (**PrevYOYOrder**) and percentage growth (**YoY Order Growth %**) to assess demand expansion.
@@ -65,9 +70,28 @@ The absence of centralized, diagnostic analytics prevents operations and procure
 * **Average Price:** Represents the mean realized value per unit sold across all transactions ($\text{Total Revenue} \div \text{Total Order Demand}$).
 
 ### Analytical Visuals & Controls
+<p align="center">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Linechart.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Linechart.png" alt="Product Demand & Inventory Analytics KPI" width="100%">
+  </a>
+</p>
 * **Dynamic Trend Analysis & Metric Parameter Controller:** Interactive field switcher that toggles the line chart between **Monthly Revenue Growth**, **Average Realized Price**, and **Order Volume Demand** across user-defined date ranges.
+
+<p align="center">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/scatter%20plot.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/scatter%20plot.png" alt="Product Demand & Inventory Analytics KPI" width="100%">
+  </a>
+</p>
+
 * **Volume Demand vs. Economic Value by Product (Scatter Plot):** Maps products by volume versus revenue across product suites (`BI Stack`, `TBOX`, `Worksuite 1000`) to classify items into strategic inventory priority quadrants.
+
+<p align="center">
+  <a href="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Table.png">
+    <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Table.png" alt="Product Demand & Inventory Analytics KPI" width="100%">
+  </a>
+</p>
 * **Top Products Performance Table:** Breaks down SKU-level execution with granular views on `TotalOrder`, `RevenueSum`, `▲ Revenue %` (YoY Growth), and `AVGValue`.
+
 * **Category Navigation Slicer:** Global slicer enabling single-click isolation across product lines.
 
 ---
@@ -87,5 +111,5 @@ The absence of centralized, diagnostic analytics prevents operations and procure
 
 ## 🔗 Project Links
 
-* 🌐 **Interactive Dashboard:** [View Live Power BI Report](INSERT_POWER_BI_PUBLIC_LINK_HERE)
-* 📂 **GitHub Repository:** [Product Demand & Inventory Analytics Repository](INSERT_GITHUB_REPO_LINK_HERE)
+* 🌐 **Interactive Dashboard:** [View Live Power BI Report](https://app.powerbi.com/view?r=eyJrIjoiMTZiZWE2ZDQtOWZjYy00OTgwLWE3MGYtZWQ2NWQ1MTA3YjdlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9)
+* 📂 **Medium:** [Product Demand & Inventory Analytics Repository](https://medium.com/@olaomofavour/product-demand-inventory-analytics-27497883edc3)
