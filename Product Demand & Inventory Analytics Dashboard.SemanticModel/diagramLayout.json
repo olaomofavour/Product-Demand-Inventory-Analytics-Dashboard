@@ -1,0 +1,98 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 41.26206254072553,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 170.86612237608267,
+            "y": 0
+          },
+          "nodeIndex": "Dataset",
+          "nodeLineageTag": "05368d4f-6f53-465e-b3b2-e93dfb3911f0",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 172.33172520206261,
+            "y": 332.73335807381443
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "bb71a960-e4c2-4f64-8a84-27b4eaa1bf34",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 552.800296885773,
+            "y": 134.66567704742317
+          },
+          "nodeIndex": "Measure",
+          "nodeLineageTag": "b68a4d1d-e3a3-41e1-81b7-1d2f3a568ef9",
+          "size": {
+            "height": 227.78618762217656,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 665.93417450969037,
+            "y": 202.36667903690721
+          },
+          "nodeIndex": "dimDatae Slicer",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 779.06805213360769,
+            "y": 226.36667903690721
+          },
+          "nodeIndex": "Numrical_LineChart_Values",
+          "nodeLineageTag": "6ea59a08-111b-45b6-995a-007a999a4e10",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 892.201929757525,
+            "y": 202.36667903690721
+          },
+          "nodeIndex": "ScatterProducts",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 70.282477933276084,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,140 @@
+table Date
+	lineageTag: bb71a960-e4c2-4f64-8a84-27b4eaa1bf34
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6351c0e1-1484-4ff5-b0a7-ccd365761d94
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 5f78cb6c-4c22-425b-a973-9a24a9594b29
+			defaultHierarchy: LocalDateTable_035074de-2a1d-493e-a080-1d5174510215.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 1722dd0d-29b1-4775-8a50-a7420eb5425a
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b879a4c8-a454-4d9a-b1b8-933eaaa8afa1
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 246052ed-da2b-4689-9693-afcc1bbef595
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 3097589d-6379-43f9-92c4-0af732c7bf64
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 99741bea-9693-40d8-8c0f-7ef1dfd3f673
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ab7bc62-2728-4e8a-95c9-e05e3924df3f
+		summarizeBy: sum
+		sourceColumn: Week of Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 26abb79e-36a8-43c2-821e-60aa5f3beac7
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndOfMonth = ENDOFMONTH('Date'[Date])
+		formatString: General Date
+		lineageTag: afb599f4-2edb-4cb1-9aa1-cbcb3f048925
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 9f23cd6f-4ad8-4ae8-8052-bbe65dcfe25a
+			defaultHierarchy: LocalDateTable_549e8876-9d57-4ce3-81d1-acd81f495b71.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Year Hierarchy'
+		lineageTag: 1176b5f5-3168-4740-9669-2a2354063499
+
+		level Year
+			lineageTag: 7b29d5b0-50e2-485a-8ab5-0147acc70043
+			column: Year
+
+		level Quarter
+			lineageTag: 74f3b4cc-ed23-4f6e-b1c9-1b9bd77c04d7
+			column: Quarter
+
+		level Month
+			lineageTag: 350a3310-eb8e-4963-8b28-a677b773fdbe
+			column: Month
+
+		level Day
+			lineageTag: 5ff87151-8c3b-4ca6-82b8-4076153c2de6
+			column: Day
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\olaom\Desktop\Power BIProject Initiative\August 2026\Product Demand & Inventory Analytics.xlsx"), null, true),
+				    Dataset_Sheet = Source{[Item="Dataset",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dataset_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"Date", type date}}, "en-GB"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"Time", type time}}, "en-GB"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type with Locale1",{{"Order Demand", Int64.Type}, {"Value", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Date", "Time"}),
+				    #"Inserted Year" = Table.AddColumn(#"Removed Other Columns", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Month" = Table.AddColumn(#"Inserted Year", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Month", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Quarter" = Table.AddColumn(#"Inserted Month Name", "Quarter", each Date.QuarterOfYear([Date]), Int64.Type),
+				    #"Inserted Week of Month" = Table.AddColumn(#"Inserted Quarter", "Week of Month", each Date.WeekOfMonth([Date]), Int64.Type),
+				    #"Inserted Day" = Table.AddColumn(#"Inserted Week of Month", "Day", each Date.Day([Date]), Int64.Type),
+				    #"Extracted First Characters" = Table.TransformColumns(#"Inserted Day", {{"Month Name", each Text.Start(_, 3), type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Extracted First Characters", {"Date"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

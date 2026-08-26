@@ -1,0 +1,103 @@
+table Dataset
+	lineageTag: 05368d4f-6f53-465e-b3b2-e93dfb3911f0
+
+	column Category
+		dataType: string
+		lineageTag: d2fcfafa-5ffe-4bea-b188-34b7d298bf81
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 1a9f9e21-b51e-4e29-ae9c-3519fbd2e8fb
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: efa54221-1aad-4991-b482-669b063d064c
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zip
+		dataType: string
+		lineageTag: 78ffed2a-4326-44bf-a42b-5aa5d2bbd04e
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: Zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 368a6e88-2e75-48ec-b5a1-3ce4253af8f1
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: ec213520-b880-4760-b29e-d65ee2c1ae9f
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Order Demand'
+		dataType: int64
+		formatString: 0
+		lineageTag: 93c952c5-c672-4402-a0f7-c4b273269ae2
+		summarizeBy: sum
+		sourceColumn: Order Demand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 0151ca30-4a81-4d82-858c-9424e506f471
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue = 'Dataset'[Order Demand]*'Dataset'[Value]
+		lineageTag: 8299df79-73ab-4006-a186-a58f36c4d76a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dataset = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\olaom\Desktop\Power BIProject Initiative\August 2026\Product Demand & Inventory Analytics.xlsx"), null, true),
+				    Dataset_Sheet = Source{[Item="Dataset",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dataset_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"Date", type date}}, "en-GB"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"Time", type time}}, "en-GB"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type with Locale1",{{"Order Demand", Int64.Type}, {"Value", type number}, {"Category", type text}, {"Product", type text}, {"Warehouse", type text}, {"Zip", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

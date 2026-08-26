@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "867b4587f97b664fd9d6",
+      "displayName": " Berkeley",
+      "children": [
+        "ce954a6ecfa23932e199",
+        "791d16f8824e77726e7b",
+        "1ded7a86c2d056aca2d5"
+      ]
+    },
+    {
+      "name": "e5a0576c97e9add7f81b",
+      "displayName": "Cedar Park",
+      "children": [
+        "b3a2af72e1ae5c1df5f7",
+        "128cce2e8e2926289df1",
+        "99f05696916deb5d9bdb"
+      ]
+    },
+    {
+      "name": "8fb013d58d44210c8a52",
+      "displayName": "Montcalm ",
+      "children": [
+        "49d43b7da9e727391aa9",
+        "79d224726d66fc4692a6",
+        "bbbed8276760ebf254a1"
+      ]
+    },
+    {
+      "name": "15e28e77377b61340344",
+      "displayName": "Oakland Mills",
+      "children": [
+        "609d27cbee64df5470f9",
+        "9752857d16f6b969d4f0",
+        "bd91add986cabee15523"
+      ]
+    }
+  ]
+}

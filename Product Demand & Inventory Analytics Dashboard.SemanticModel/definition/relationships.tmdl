@@ -1,0 +1,19 @@
+relationship 5f78cb6c-4c22-425b-a973-9a24a9594b29
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_035074de-2a1d-493e-a080-1d5174510215.Date
+
+relationship 561a2097-3091-6a73-d4e7-048f836c3690
+	fromColumn: Dataset.Date
+	toColumn: Date.Date
+
+relationship 951494ad-b42e-4f11-8708-4ba499eaf00d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dimDatae Slicer'.Date
+	toColumn: LocalDateTable_56ec772f-4d4a-4da8-a886-09ed1c1a8ec0.Date
+
+relationship 9f23cd6f-4ad8-4ae8-8052-bbe65dcfe25a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.EndOfMonth
+	toColumn: LocalDateTable_549e8876-9d57-4ce3-81d1-acd81f495b71.Date
+

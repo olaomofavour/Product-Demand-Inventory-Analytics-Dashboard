@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "e4b9c7ebc9ed6e9e9687",
+  "position": {
+    "x": 21.666666666666668,
+    "y": 286.66666666666669,
+    "z": 10000,
+    "height": 477.33333333333331,
+    "width": 96.333333333333329,
+    "tabOrder": 10000
+  },
+  "visualGroup": {
+    "displayName": "Menu Bar",
+    "groupMode": "ScaleMode"
+  }
+}

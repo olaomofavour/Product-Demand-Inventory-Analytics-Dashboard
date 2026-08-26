@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU05",
+          "path": "BaseThemes/Fluent2-CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "8b9d78-removebg-preview7034991678575017.png",
+          "path": "8b9d78-removebg-preview7034991678575017.png",
+          "type": "Image"
+        },
+        {
+          "name": "a8d2ed1a49d4d0234e1fe21b3d220a9709169912605472.jpg",
+          "path": "a8d2ed1a49d4d0234e1fe21b3d220a9709169912605472.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "b775362c71f51df5c42aafecc988ea4976092812778602.jpg",
+          "path": "b775362c71f51df5c42aafecc988ea4976092812778602.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "f3b521-removebg-preview4286613721450637.png",
+          "path": "f3b521-removebg-preview4286613721450637.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_(2)_19275857977529747.png",
+          "path": "home_(2)_19275857977529747.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_(2)_25802252342169718.png",
+          "path": "home_(2)_25802252342169718.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_(2)_26263454171604456.png",
+          "path": "home_(2)_26263454171604456.png",
+          "type": "Image"
+        },
+        {
+          "name": "Linkedin-preview_146457762064679897.png",
+          "path": "Linkedin-preview_146457762064679897.png",
+          "type": "Image"
+        },
+        {
+          "name": "Linkedin-preview_19002180861579709.png",
+          "path": "Linkedin-preview_19002180861579709.png",
+          "type": "Image"
+        },
+        {
+          "name": "Linkedin-preview_28227943931259546.png",
+          "path": "Linkedin-preview_28227943931259546.png",
+          "type": "Image"
+        },
+        {
+          "name": "ph_chart-bar-102766868368855846.png",
+          "path": "ph_chart-bar-102766868368855846.png",
+          "type": "Image"
+        },
+        {
+          "name": "ph_chart-bar08367588117549485.png",
+          "path": "ph_chart-bar08367588117549485.png",
+          "type": "Image"
+        },
+        {
+          "name": "ph_chart-bar6916695810257458.png",
+          "path": "ph_chart-bar6916695810257458.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Demand_&_Inventory_Das7967116464573972.jpg",
+          "path": "Product_Demand_&_Inventory_Das7967116464573972.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Demand_&_Inventory_Das9582541370769035.jpg",
+          "path": "Product_Demand_&_Inventory_Das9582541370769035.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "X_logo_110936427710390229.png",
+          "path": "X_logo_110936427710390229.png",
+          "type": "Image"
+        },
+        {
+          "name": "X_logo_19248595479771435.png",
+          "path": "X_logo_19248595479771435.png",
+          "type": "Image"
+        },
+        {
+          "name": "X_logo_25918380844691135.png",
+          "path": "X_logo_25918380844691135.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

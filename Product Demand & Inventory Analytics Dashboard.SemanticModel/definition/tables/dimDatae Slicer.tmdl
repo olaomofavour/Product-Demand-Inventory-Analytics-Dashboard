@@ -1,0 +1,31 @@
+table 'dimDatae Slicer'
+	lineageTag: 9078e0b2-dce4-4155-9ae8-84bdc07ee667
+
+	measure WindowEndDate = Max('dimDatae Slicer'[Date])
+		formatString: General Date
+		lineageTag: e50c197d-2a72-4fe1-af58-72b58d9443ff
+
+	measure WindowStartDate = MIN('dimDatae Slicer'[Date])
+		formatString: General Date
+		lineageTag: e2e299de-56ba-40f1-ace3-cae7566243f5
+
+	column Date
+		formatString: Long Date
+		lineageTag: f826087d-3975-4902-a6cb-c868a8eaa77f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Date[Date]
+
+		variation Variation
+			isDefault
+			relationship: 951494ad-b42e-4f11-8708-4ba499eaf00d
+			defaultHierarchy: LocalDateTable_56ec772f-4d4a-4da8-a886-09ed1c1a8ec0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dimDatae Slicer' = calculated
+		mode: import
+		source = VALUES('Date'[Date])
+
+	annotation PBI_Id = 94aa0cfbac0e430aa669cfab7739e446
+

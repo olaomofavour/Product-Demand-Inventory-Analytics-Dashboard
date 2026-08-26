@@ -1,0 +1,171 @@
+table Measure
+	lineageTag: b68a4d1d-e3a3-41e1-81b7-1d2f3a568ef9
+
+	measure TotalOrderDemand = sum('Dataset'[Order Demand])
+		formatString: #,0
+		lineageTag: c6eb9b21-9c70-4601-84b4-6d58d5f1f31e
+
+	measure AVGValue = AVERAGE('Dataset'[Value])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a4a8e496-72cb-4cbd-97e9-755a9a86a684
+
+	measure RevenueSum = sum('Dataset'[Revenue])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 866e3f8a-9f9f-4303-8663-3717b16bfb57
+
+	measure Prodcount = DISTINCTCOUNT('Dataset'[Product])
+		formatString: #,0
+		lineageTag: 3cbe1ba5-a707-4bf7-bca2-03a5553ae7cb
+
+	measure AVGOrderDemand = AVERAGE('Dataset'[Order Demand])
+		formatString: #,0
+		lineageTag: 8b923572-68cb-4b8c-93f8-7fb0ff217a41
+
+	measure AVGRevenue = AVERAGE('Dataset'[Revenue])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 994ffa66-3101-43d2-b51a-9d7a8efe238f
+
+	measure PrevYOYRevenue = CALCULATE([RevenueSum],DATEADD('Date'[Date],-1,YEAR))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 38e6aa5f-0ca3-477e-ad5c-0a42d1162a26
+
+	measure PrevYOYOrder = CALCULATE([TotalOrderDemand],DATEADD('Date'[Date].[Date],-1,YEAR))
+		formatString: 0
+		lineageTag: 71f0ea69-d87d-4668-8919-b49c21969284
+
+	measure 'YoY Revenue Growth %' = ```
+			
+			VAR CurrentRevenue = [RevenueSum]
+			VAR PrevRevenue = 
+			    CALCULATE(
+			        [RevenueSum], 
+			        DATEADD('Date'[Date], -1, YEAR)
+			    )
+			VAR YoYGrowth = 
+			    DIVIDE(CurrentRevenue - PrevRevenue, PrevRevenue)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(YoYGrowth), BLANK(),
+			        YoYGrowth > 0, "▲ " & FORMAT(YoYGrowth, "+0.0%"),
+			        YoYGrowth < 0, "▼ " & FORMAT(YoYGrowth, "0.0%"),
+			        "– " & FORMAT(YoYGrowth, "0.0%")
+			    )
+			```
+		lineageTag: b2665464-50a7-4b8e-8d35-ffa23c4ea784
+
+	measure 'YoY Order Growth %' = ```
+			
+			VAR CurrentOrders = [TotalOrderDemand]
+			VAR PrevOrders = 
+			    CALCULATE(
+			        [TotalOrderDemand], 
+			        DATEADD('Date'[Date], -1, YEAR)
+			    )
+			VAR YoYGrowth = 
+			    DIVIDE(CurrentOrders - PrevOrders, PrevOrders)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(YoYGrowth), BLANK(),
+			        YoYGrowth > 0, "▲ " & FORMAT(YoYGrowth, "+0.0%"),
+			        YoYGrowth < 0, "▼ " & FORMAT(YoYGrowth, "0.0%"),
+			        "– " & FORMAT(YoYGrowth, "0.0%")
+			    )
+			```
+		lineageTag: d203b72e-29a5-4b17-bec4-15750ba9f254
+
+	measure 'YoY Order Color' = ```
+			
+			VAR CurrentOrders = [TotalOrderDemand]
+			VAR PrevOrders = 
+			    CALCULATE(
+			        [TotalOrderDemand], 
+			        DATEADD('Date'[Date], -1, YEAR)
+			    )
+			VAR YoYGrowth = 
+			    DIVIDE(CurrentOrders - PrevOrders, PrevOrders)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(YoYGrowth), BLANK(),
+			        YoYGrowth > 0, "#107C41",  -- Green
+			        YoYGrowth < 0, "#D83B01",  -- Red
+			        "#605E5C"                  -- Gray (for 0%)
+			    )
+			```
+		lineageTag: 74fb0637-0035-438c-bdb1-be6b3c624076
+
+	measure 'YoY Revenue Color' = ```
+			
+			VAR CurrentRevenue = [RevenueSum]
+			VAR PrevRevenue = 
+			    CALCULATE(
+			        [RevenueSum], 
+			        DATEADD('Date'[Date], -1, YEAR)
+			    )
+			VAR YoYGrowth = 
+			    DIVIDE(CurrentRevenue - PrevRevenue, PrevRevenue)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(YoYGrowth), BLANK(),
+			        YoYGrowth > 0, "#107C41",  -- Green
+			        YoYGrowth < 0, "#D83B01",  -- Red
+			        "#605E5C"                  -- Gray (for 0%)
+			    )
+			```
+		lineageTag: 1b236960-d739-439a-97a0-608a05bff395
+
+	measure 'Scatter AVGValue' =
+			
+			CALCULATE(
+			    AVERAGE('Dataset'[Value]),
+			    TREATAS(
+			        SUMMARIZE('ScatterProducts', 'ScatterProducts'[Product], 'ScatterProducts'[Category]),
+			        'Dataset'[Product],
+			        'Dataset'[Category]
+			    ),
+			    REMOVEFILTERS('Dataset'[Category])
+			)
+		lineageTag: cabade56-b16d-485e-a28e-c7eaf8df0fbc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Scatter TotalOrderDemand' =
+			
+			CALCULATE(
+			    SUM('Dataset'[Order Demand]),
+			    TREATAS(
+			        SUMMARIZE('ScatterProducts', 'ScatterProducts'[Product], 'ScatterProducts'[Category]),
+			        'Dataset'[Product],
+			        'Dataset'[Category]
+			    ),
+			    REMOVEFILTERS('Dataset'[Category])
+			)
+		formatString: 0
+		lineageTag: b557ebfc-bec9-439a-b2a0-8e8ea99e29f0
+
+	measure 'Scatter ProductDemand' =
+			
+			CALCULATE(
+			    SUM('Dataset'[Product]),
+			    REMOVEFILTERS('Dataset'[Category])
+			)
+		formatString: 0
+		lineageTag: ecc58ed1-f746-4390-9c7c-b15fa8c02b06
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Product Demand & Inventory Analytics Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "313e7e7b-12c2-4008-9194-05b8dccaa66c"
+  }
+}

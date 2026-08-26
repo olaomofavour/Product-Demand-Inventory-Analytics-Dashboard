@@ -1,0 +1,49 @@
+table Numrical_LineChart_Values
+	lineageTag: 6ea59a08-111b-45b6-995a-007a999a4e10
+
+	column Numrical_LineChart_Values
+		lineageTag: 8a3f8883-31c1-4b08-885b-608d53c424ae
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Numrical_LineChart_Values Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Numrical_LineChart_Values Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numrical_LineChart_Values Fields'
+		isHidden
+		lineageTag: 70626a20-c554-46ab-a736-06ca0440fb64
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Numrical_LineChart_Values Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numrical_LineChart_Values Order'
+		isHidden
+		formatString: 0
+		lineageTag: bffe3fe3-7a2e-4925-afa2-018e7ed694bd
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Numrical_LineChart_Values = calculated
+		mode: import
+		source =
+				{
+				    ("Revenue", NAMEOF('Measure'[RevenueSum]), 0),
+				    ("Price", NAMEOF('Measure'[AVGValue]), 1),
+				    ("Demand", NAMEOF('Measure'[TotalOrderDemand]), 2)
+				}
+
+	annotation PBI_Id = 6b6557a342344d7883d46b0cf7176a86
+

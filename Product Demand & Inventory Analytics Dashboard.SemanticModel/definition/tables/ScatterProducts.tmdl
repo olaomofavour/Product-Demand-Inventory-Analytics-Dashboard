@@ -1,0 +1,31 @@
+table ScatterProducts
+	lineageTag: 2263ee4f-1ce8-4ff1-8ca0-5cbad4c12305
+
+	column Product
+		lineageTag: 9a77c9d3-35ea-4822-8f51-aa020652e68b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Dataset[Product]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: dbc088f4-7ead-4145-a90c-adf3eec9e7a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Dataset[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ScatterProducts = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE(
+				    'Dataset',
+				    'Dataset'[Product],
+				    'Dataset'[Category]
+				)
+
+	annotation PBI_Id = 83878ae839014f63862968fd33c6d4ef
+
