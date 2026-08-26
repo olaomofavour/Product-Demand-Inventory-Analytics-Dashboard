@@ -75,6 +75,7 @@ The absence of centralized, diagnostic analytics prevents operations and procure
     <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Linechart.png" alt="Product Demand & Inventory Analytics KPI" width="100%">
   </a>
 </p>
+
 * **Dynamic Trend Analysis & Metric Parameter Controller:** Interactive field switcher that toggles the line chart between **Monthly Revenue Growth**, **Average Realized Price**, and **Order Volume Demand** across user-defined date ranges.
 
 <p align="center">
@@ -90,6 +91,7 @@ The absence of centralized, diagnostic analytics prevents operations and procure
     <img src="https://github.com/olaomofavour/Product-Demand-Inventory-Analytics-Dashboard/blob/417a4c5091822b6025e9e7f5f20f0153e8b74b04/Image/Table.png" alt="Product Demand & Inventory Analytics KPI" width="100%">
   </a>
 </p>
+
 * **Top Products Performance Table:** Breaks down SKU-level execution with granular views on `TotalOrder`, `RevenueSum`, `▲ Revenue %` (YoY Growth), and `AVGValue`.
 
 * **Category Navigation Slicer:** Global slicer enabling single-click isolation across product lines.
